@@ -16,7 +16,10 @@ class Reddit(Cog):
     subreddits to one or more channels."""
     def __init__(self, bot: Bot):
         self.bot = bot
-        self.config = config['Reddit']
+        try:
+            self.config = config['Reddit']
+        except KeyError:
+            return
         self.reddit = asyncpraw.Reddit(client_id=self.config['client ID'],
                                        client_secret=self.config['secret'],
                                        user_agent=self.config['user agent'])
